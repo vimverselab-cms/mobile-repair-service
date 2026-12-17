@@ -1,0 +1,270 @@
+---
+// Migrated from policy.html. Texts, links and images live in content/data/policy.json.
+import data from '../../content/data/policy.json';
+import { createCms } from '../cms/attrs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const cms = createCms(data);
+---
+
+<BaseLayout
+  file="content/data/policy.json"
+  theme={{
+    lang: "en",
+    htmlAttrs: {"dir":"ltr"},
+    bodyAttrs: {"data-page":"policy","class":"bg-bg text-ink"},
+    styles: ["https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap","/assets/css/style.css","/theme-bridge.css"],
+  }}
+>
+  <Fragment slot="head">
+    <script is:inline>
+  (function () {
+    try {
+      var saved = localStorage.getItem('mr.theme.v1');
+      var dark = saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (dark) document.documentElement.classList.add('dark');
+    } catch (e) {}
+  })();
+</script>
+    <script is:inline src="https://cdn.tailwindcss.com"></script>
+    <script is:inline>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          bg: 'var(--bg)', tint: 'var(--bg-tint)', surface: 'var(--surface)', 'surface-2': 'var(--surface-2)',
+          ink: 'var(--text)', soft: 'var(--text-soft)', muted: 'var(--muted)', line: 'var(--border)',
+          primary: 'var(--primary)', 'primary-fg': 'var(--primary-fg)', accent: 'var(--accent)', amber: 'var(--amber)'
+        },
+        fontFamily: {
+          display: ['"Space Grotesk"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+        },
+        borderRadius: { xl2: '22px' }
+      }
+    }
+  };
+</script>
+    <style is:inline>
+  .policy-tab[aria-selected="true"] { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+  html.dark .policy-tab[aria-selected="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+  .prose-policy h3 { font-size: 16px; margin-top: 28px; }
+  .prose-policy p, .prose-policy li { font-size: 14px; line-height: 1.7; color: var(--text-soft); max-width: 70ch; }
+  .prose-policy p + p { margin-top: 12px; }
+  .prose-policy ul { margin-top: 10px; display: grid; gap: 8px; }
+  .prose-policy li { position: relative; padding-left: 18px; }
+  .prose-policy li::before { content: ""; position: absolute; left: 0; top: .72em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); }
+  .prose-policy b { color: var(--text); }
+</style>
+    <script is:inline src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  </Fragment>
+
+<div id="site-header"></div>
+
+<main id="main" class="pb-24 md:pb-0">
+
+  <section class="relative overflow-hidden border-b border-line">
+    <div class="absolute inset-0 blueprint grid-fade" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-[1280px] px-5 pb-10 pt-8 sm:px-8 lg:pt-12">
+      <nav aria-label="Breadcrumb" class="mono-note flex items-center gap-1.5">
+        <a {...cms.field('link1', 'link', { class: "hover:text-ink" })}><span data-cms-text>{cms.text('link1.text')}</span></a><i data-lucide="chevron-right" class="h-3 w-3"></i>
+        <span aria-current="page" {...cms.field('text1', 'text', { class: "text-ink" })}>{cms.text('text1')}</span>
+      </nav>
+      <span {...cms.field('text2', 'text', { class: "eyebrow mt-6" })}>{cms.text('text2')}</span>
+      <h1 class="h-section mt-4"><span {...cms.field('text3', 'text')}>{cms.text('text3')}</span><br /><span {...cms.field('text4', 'text')}>{cms.text('text4')}</span></h1>
+      <p {...cms.field('text5', 'text', { class: "lede mt-4" })}>{cms.text('text5')}</p>
+      <p class="mono-note mt-5"><span {...cms.field('text6', 'text')}>{cms.text('text6')}</span> <span data-year=""></span></p>
+    </div>
+  </section>
+
+  <section class="section !pt-12">
+    <div class="mx-auto grid max-w-[1280px] gap-10 px-5 sm:px-8 lg:grid-cols-[260px_1fr] lg:gap-14">
+
+      <div class="min-w-0 lg:sticky lg:top-24 lg:self-start">
+        <div class="no-scrollbar -mx-5 overflow-x-auto px-5 lg:mx-0 lg:px-0">
+          <div class="flex gap-2 lg:flex-col" role="tablist" aria-label="Policy sections" id="policy-tabs">
+            <button class="policy-tab chip shrink-0 !justify-start !px-4 !py-2.5 !text-[13px]" role="tab" id="tab-privacy" aria-controls="privacy" data-tab="privacy"><i data-lucide="lock" class="h-4 w-4"></i> <span {...cms.field('text7', 'text')}>{cms.text('text7')}</span></button>
+            <button class="policy-tab chip shrink-0 !justify-start !px-4 !py-2.5 !text-[13px]" role="tab" id="tab-terms" aria-controls="terms" data-tab="terms"><i data-lucide="file-text" class="h-4 w-4"></i> <span {...cms.field('text8', 'text')}>{cms.text('text8')}</span></button>
+            <button class="policy-tab chip shrink-0 !justify-start !px-4 !py-2.5 !text-[13px]" role="tab" id="tab-warranty" aria-controls="warranty" data-tab="warranty"><i data-lucide="shield-check" class="h-4 w-4"></i> <span {...cms.field('text9', 'text')}>{cms.text('text9')}</span></button>
+            <button class="policy-tab chip shrink-0 !justify-start !px-4 !py-2.5 !text-[13px]" role="tab" id="tab-data" aria-controls="data" data-tab="data"><i data-lucide="hard-drive" class="h-4 w-4"></i> <span {...cms.field('text10', 'text')}>{cms.text('text10')}</span></button>
+            <button class="policy-tab chip shrink-0 !justify-start !px-4 !py-2.5 !text-[13px]" role="tab" id="tab-pickup" aria-controls="pickup" data-tab="pickup"><i data-lucide="truck" class="h-4 w-4"></i> <span {...cms.field('text11', 'text')}>{cms.text('text11')}</span></button>
+            <button class="policy-tab chip shrink-0 !justify-start !px-4 !py-2.5 !text-[13px]" role="tab" id="tab-refunds" aria-controls="refunds" data-tab="refunds"><i data-lucide="receipt" class="h-4 w-4"></i> <span {...cms.field('text12', 'text')}>{cms.text('text12')}</span></button>
+          </div>
+        </div>
+        <div class="mt-6 hidden rounded-2xl border border-line bg-surface p-4 lg:block">
+          <p {...cms.field('text13', 'text', { class: "mono-note" })}>{cms.text('text13')}</p>
+          <p {...cms.field('text14', 'text', { class: "mt-2 text-[12.5px] leading-relaxed text-muted" })}>{cms.text('text14')}</p>
+          <a data-wa-link="" {...cms.field('link2', 'link', { class: "btn btn-ghost btn-sm mt-3" })}><i data-lucide="message-circle" class="h-4 w-4"></i> <span data-cms-text>{cms.text('link2.text')}</span></a>
+        </div>
+      </div>
+
+      <div class="panel min-w-0 p-6 sm:p-10">
+
+        <article id="privacy" role="tabpanel" aria-labelledby="tab-privacy" class="prose-policy" tabindex="0">
+          <p {...cms.field('text15', 'text', { class: "mono-note" })}>{cms.text('text15')}</p>
+          <h2 {...cms.field('text16', 'text', { class: "mt-2 font-display text-[clamp(1.5rem,3vw,2rem)] font-semibold tracking-tight" })}>{cms.text('text16')}</h2>
+          <p {...cms.field('text17', 'text', { class: "mt-4" })}>{cms.text('text17')}</p>
+          <h3 {...cms.field('text18', 'text')}>{cms.text('text18')}</h3>
+          <ul>
+            <li><span {...cms.field('text19', 'text')}>{cms.text('text19')}</span> <b {...cms.field('text20', 'text')}>{cms.text('text20')}</b> <span {...cms.field('text21', 'text')}>{cms.text('text21')}</span></li>
+            <li><span {...cms.field('text22', 'text')}>{cms.text('text22')}</span> <b {...cms.field('text23', 'text')}>{cms.text('text23')}</b> <span {...cms.field('text24', 'text')}>{cms.text('text24')}</span></li>
+            <li {...cms.field('text25', 'text')}>{cms.text('text25')}</li>
+          </ul>
+          <h3 {...cms.field('text26', 'text')}>{cms.text('text26')}</h3>
+          <ul>
+            <li {...cms.field('text27', 'text')}>{cms.text('text27')}</li>
+            <li {...cms.field('text28', 'text')}>{cms.text('text28')}</li>
+            <li {...cms.field('text29', 'text')}>{cms.text('text29')}</li>
+          </ul>
+          <h3 {...cms.field('text30', 'text')}>{cms.text('text30')}</h3>
+          <p {...cms.field('text31', 'text')}>{cms.text('text31')}</p>
+        </article>
+
+        <article id="terms" role="tabpanel" aria-labelledby="tab-terms" class="prose-policy" tabindex="0" hidden="">
+          <p {...cms.field('text32', 'text', { class: "mono-note" })}>{cms.text('text32')}</p>
+          <h2 {...cms.field('text33', 'text', { class: "mt-2 font-display text-[clamp(1.5rem,3vw,2rem)] font-semibold tracking-tight" })}>{cms.text('text33')}</h2>
+          <ul class="mt-4">
+            <li><b {...cms.field('text34', 'text')}>{cms.text('text34')}</b> <span {...cms.field('text35', 'text')}>{cms.text('text35')}</span></li>
+            <li><b {...cms.field('text36', 'text')}>{cms.text('text36')}</b> <span {...cms.field('text37', 'text')}>{cms.text('text37')}</span> <b data-cfg="diagnosis"></b> <span {...cms.field('text38', 'text')}>{cms.text('text38')}</span></li>
+            <li><b {...cms.field('text39', 'text')}>{cms.text('text39')}</b> <span {...cms.field('text40', 'text')}>{cms.text('text40')}</span></li>
+            <li><b {...cms.field('text41', 'text')}>{cms.text('text41')}</b> <span {...cms.field('text42', 'text')}>{cms.text('text42')}</span></li>
+            <li><b {...cms.field('text43', 'text')}>{cms.text('text43')}</b> <span {...cms.field('text44', 'text')}>{cms.text('text44')}</span> <b data-cfg="express"></b> <span {...cms.field('text45', 'text')}>{cms.text('text45')}</span></li>
+            <li><b {...cms.field('text46', 'text')}>{cms.text('text46')}</b> <span {...cms.field('text47', 'text')}>{cms.text('text47')}</span></li>
+            <li><b {...cms.field('text48', 'text')}>{cms.text('text48')}</b> <span {...cms.field('text49', 'text')}>{cms.text('text49')}</span></li>
+            <li><b {...cms.field('text50', 'text')}>{cms.text('text50')}</b> <span {...cms.field('text51', 'text')}>{cms.text('text51')}</span></li>
+          </ul>
+          <p {...cms.field('text52', 'text', { class: "mt-5" })}>{cms.text('text52')}</p>
+        </article>
+
+        <article id="warranty" role="tabpanel" aria-labelledby="tab-warranty" class="prose-policy" tabindex="0" hidden="">
+          <p {...cms.field('text53', 'text', { class: "mono-note" })}>{cms.text('text53')}</p>
+          <h2 {...cms.field('text54', 'text', { class: "mt-2 font-display text-[clamp(1.5rem,3vw,2rem)] font-semibold tracking-tight" })}>{cms.text('text54')}</h2>
+          <p class="mt-4"><span {...cms.field('text55', 'text')}>{cms.text('text55')}</span> <b data-cfg="partsDays"></b> <span {...cms.field('text56', 'text')}>{cms.text('text56')}</span> <b data-cfg="labourDays"></b> <span {...cms.field('text57', 'text')}>{cms.text('text57')}</span></p>
+          <h3 {...cms.field('text58', 'text')}>{cms.text('text58')}</h3>
+          <ul>
+            <li {...cms.field('text59', 'text')}>{cms.text('text59')}</li>
+            <li {...cms.field('text60', 'text')}>{cms.text('text60')}</li>
+          </ul>
+          <h3 {...cms.field('text61', 'text')}>{cms.text('text61')}</h3>
+          <ul>
+            <li {...cms.field('text62', 'text')}>{cms.text('text62')}</li>
+            <li {...cms.field('text63', 'text')}>{cms.text('text63')}</li>
+            <li {...cms.field('text64', 'text')}>{cms.text('text64')}</li>
+            <li {...cms.field('text65', 'text')}>{cms.text('text65')}</li>
+          </ul>
+          <h3 {...cms.field('text66', 'text')}>{cms.text('text66')}</h3>
+          <p {...cms.field('text67', 'text')}>{cms.text('text67')}</p>
+        </article>
+
+        <article id="data" role="tabpanel" aria-labelledby="tab-data" class="prose-policy" tabindex="0" hidden="">
+          <p {...cms.field('text68', 'text', { class: "mono-note" })}>{cms.text('text68')}</p>
+          <h2 {...cms.field('text69', 'text', { class: "mt-2 font-display text-[clamp(1.5rem,3vw,2rem)] font-semibold tracking-tight" })}>{cms.text('text69')}</h2>
+          <p class="mt-4"><b {...cms.field('text70', 'text')}>{cms.text('text70')}</b> <span {...cms.field('text71', 'text')}>{cms.text('text71')}</span></p>
+          <ul>
+            <li><span {...cms.field('text72', 'text')}>{cms.text('text72')}</span> <b {...cms.field('text73', 'text')}>{cms.text('text73')}</b><span {...cms.field('text74', 'text')}>{cms.text('text74')}</span></li>
+            <li><span {...cms.field('text75', 'text')}>{cms.text('text75')}</span> <b {...cms.field('text76', 'text')}>{cms.text('text76')}</b><span {...cms.field('text77', 'text')}>{cms.text('text77')}</span></li>
+            <li {...cms.field('text78', 'text')}>{cms.text('text78')}</li>
+            <li {...cms.field('text79', 'text')}>{cms.text('text79')}</li>
+            <li {...cms.field('text80', 'text')}>{cms.text('text80')}</li>
+          </ul>
+        </article>
+
+        <article id="pickup" role="tabpanel" aria-labelledby="tab-pickup" class="prose-policy" tabindex="0" hidden="">
+          <p {...cms.field('text81', 'text', { class: "mono-note" })}>{cms.text('text81')}</p>
+          <h2 {...cms.field('text82', 'text', { class: "mt-2 font-display text-[clamp(1.5rem,3vw,2rem)] font-semibold tracking-tight" })}>{cms.text('text82')}</h2>
+          <ul class="mt-4">
+            <li><span {...cms.field('text83', 'text')}>{cms.text('text83')}</span> <b {...cms.field('text84', 'text')}>{cms.text('text84')}</b> <span {...cms.field('text85', 'text')}>{cms.text('text85')}</span> <span data-cfg="areas"></span>.</li>
+            <li><span {...cms.field('text86', 'text')}>{cms.text('text86')}</span> <b data-cfg="feeOutside"></b> <span {...cms.field('text87', 'text')}>{cms.text('text87')}</span></li>
+            <li {...cms.field('text88', 'text')}>{cms.text('text88')}</li>
+            <li {...cms.field('text89', 'text')}>{cms.text('text89')}</li>
+            <li><span {...cms.field('text90', 'text')}>{cms.text('text90')}</span> <span data-cfg="address"></span> · <span data-cfg="hours"></span>.</li>
+          </ul>
+        </article>
+
+        <article id="refunds" role="tabpanel" aria-labelledby="tab-refunds" class="prose-policy" tabindex="0" hidden="">
+          <p {...cms.field('text91', 'text', { class: "mono-note" })}>{cms.text('text91')}</p>
+          <h2 {...cms.field('text92', 'text', { class: "mt-2 font-display text-[clamp(1.5rem,3vw,2rem)] font-semibold tracking-tight" })}>{cms.text('text92')}</h2>
+          <ul class="mt-4">
+            <li><b {...cms.field('text93', 'text')}>{cms.text('text93')}</b> <span {...cms.field('text94', 'text')}>{cms.text('text94')}</span></li>
+            <li><b {...cms.field('text95', 'text')}>{cms.text('text95')}</b> <span {...cms.field('text96', 'text')}>{cms.text('text96')}</span></li>
+            <li><b {...cms.field('text97', 'text')}>{cms.text('text97')}</b> <span {...cms.field('text98', 'text')}>{cms.text('text98')}</span></li>
+            <li><b {...cms.field('text99', 'text')}>{cms.text('text99')}</b> <span {...cms.field('text100', 'text')}>{cms.text('text100')}</span></li>
+            <li {...cms.field('text101', 'text')}>{cms.text('text101')}</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="site-footer"></div>
+<div id="site-bubbles"></div>
+
+<script is:inline src="/assets/js/config.js"></script>
+<script is:inline src="/assets/js/data.js"></script>
+<script is:inline src="/assets/js/quote.js"></script>
+<script is:inline src="/assets/js/store.js"></script>
+<script is:inline>
+  /* Policy tabs: hash-linkable (/policy#refund), keyboard arrows, config-driven numbers. */
+  (function () {
+    var CFG = window.CONFIG, Q = window.Quote;
+    var IDS = ['privacy', 'terms', 'warranty', 'data', 'pickup', 'refunds'];
+    var ALIAS = { refund: 'refunds', delivery: 'pickup', backup: 'data', booking: 'pickup' };
+
+    function show(id, focus) {
+      id = ALIAS[id] || id;
+      if (IDS.indexOf(id) === -1) id = 'privacy';
+      IDS.forEach(function (k) {
+        var tab = document.getElementById('tab-' + k);
+        var panel = document.getElementById(k);
+        var on = k === id;
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        tab.tabIndex = on ? 0 : -1;
+        panel.hidden = !on;
+      });
+      if (focus) document.getElementById('tab-' + id).focus();
+      if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var set = {
+        diagnosis: Q.money(CFG.charges.diagnosis),
+        express: Q.money(CFG.charges.expressSameDay),
+        partsDays: CFG.warranty.partsDays,
+        labourDays: CFG.warranty.labourDays,
+        feeOutside: Q.money(CFG.pickup.feeOutside),
+        areas: (CFG.pickup.areas || []).join(', '),
+        address: CFG.shop.address,
+        hours: CFG.shop.hours
+      };
+      document.querySelectorAll('[data-cfg]').forEach(function (el) {
+        var k = el.getAttribute('data-cfg');
+        if (k in set) el.textContent = set[k];
+      });
+      document.querySelectorAll('[data-wa-link]').forEach(function (a) { a.href = window.Store.waUrl(CFG.whatsappHello); });
+
+      var tabs = document.getElementById('policy-tabs');
+      tabs.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-tab]');
+        if (b) show(b.getAttribute('data-tab'));
+      });
+      tabs.addEventListener('keydown', function (e) {
+        var keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+        if (!(e.key in keys)) return;
+        e.preventDefault();
+        var cur = IDS.indexOf(document.querySelector('[role="tab"][aria-selected="true"]').getAttribute('data-tab'));
+        show(IDS[(cur + keys[e.key] + IDS.length) % IDS.length], true);
+      });
+      window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+      show(location.hash.slice(1));
+    });
+  })();
+</script>
+
+
+
+</BaseLayout>

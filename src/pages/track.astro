@@ -1,0 +1,118 @@
+---
+// Migrated from track.html. Texts, links and images live in content/data/track.json.
+import data from '../../content/data/track.json';
+import { createCms } from '../cms/attrs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const cms = createCms(data);
+---
+
+<BaseLayout
+  file="content/data/track.json"
+  theme={{
+    lang: "en",
+    htmlAttrs: {"dir":"ltr"},
+    bodyAttrs: {"data-page":"track","class":"bg-bg text-ink"},
+    styles: ["https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap","/assets/css/style.css","/theme-bridge.css"],
+  }}
+>
+  <Fragment slot="head">
+    <script is:inline>
+  (function () {
+    try {
+      var saved = localStorage.getItem('mr.theme.v1');
+      var dark = saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (dark) document.documentElement.classList.add('dark');
+    } catch (e) {}
+  })();
+</script>
+    <script is:inline src="https://cdn.tailwindcss.com"></script>
+    <script is:inline>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          bg: 'var(--bg)', tint: 'var(--bg-tint)', surface: 'var(--surface)', 'surface-2': 'var(--surface-2)',
+          ink: 'var(--text)', soft: 'var(--text-soft)', muted: 'var(--muted)', line: 'var(--border)',
+          primary: 'var(--primary)', 'primary-fg': 'var(--primary-fg)', accent: 'var(--accent)', amber: 'var(--amber)'
+        },
+        fontFamily: {
+          display: ['"Space Grotesk"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+        },
+        borderRadius: { xl2: '22px' }
+      }
+    }
+  };
+</script>
+    <script is:inline src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  </Fragment>
+
+<div id="site-header"></div>
+
+<main id="main" class="pb-24 md:pb-0">
+
+  <section class="relative overflow-hidden border-b border-line no-print">
+    <div class="absolute inset-0 blueprint grid-fade" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-[1280px] px-5 pb-10 pt-8 sm:px-8 lg:pt-12">
+      <nav aria-label="Breadcrumb" class="mono-note flex items-center gap-1.5">
+        <a {...cms.field('link1', 'link', { class: "hover:text-ink" })}><span data-cms-text>{cms.text('link1.text')}</span></a><i data-lucide="chevron-right" class="h-3 w-3"></i>
+        <span aria-current="page" {...cms.field('text1', 'text', { class: "text-ink" })}>{cms.text('text1')}</span>
+      </nav>
+      <div class="mt-6 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+        <div>
+          <span {...cms.field('text2', 'text', { class: "eyebrow" })}>{cms.text('text2')}</span>
+          <h1 class="h-section mt-4"><span {...cms.field('text3', 'text')}>{cms.text('text3')}</span><br /><span {...cms.field('text4', 'text')}>{cms.text('text4')}</span></h1>
+          <p {...cms.field('text5', 'text', { class: "lede mt-4" })}>{cms.text('text5')}</p>
+        </div>
+        <form class="panel p-5" id="lookup" novalidate="">
+          <div class="grid gap-3 sm:grid-cols-[1fr_120px]">
+            <div class="field">
+              <label for="t-id" {...cms.field('text6', 'text', { class: "field-label" })}>{cms.text('text6')}</label>
+              <input class="input font-mono uppercase" id="t-id" type="text" maxlength="24" placeholder="MR-261205-K7Q2" autocomplete="off" spellcheck="false" />
+            </div>
+            <div class="field">
+              <label for="t-last4" {...cms.field('text7', 'text', { class: "field-label" })}>{cms.text('text7')}</label>
+              <input class="input font-mono" id="t-last4" type="text" inputmode="numeric" maxlength="4" placeholder="1234" autocomplete="off" />
+            </div>
+          </div>
+          <p class="mt-2 hidden text-[12px] text-[color:var(--danger)]" id="t-err" role="alert"></p>
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <p {...cms.field('text8', 'text', { class: "text-[11.5px] text-muted" })}>{cms.text('text8')}</p>
+            <button type="submit" class="btn btn-primary"><i data-lucide="search" class="h-4 w-4"></i> <span {...cms.field('text9', 'text')}>{cms.text('text9')}</span></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section !pt-12">
+    <div class="mx-auto max-w-[1280px] px-5 sm:px-8">
+      <div class="mb-6 flex gap-3 rounded-2xl border border-line bg-[color:var(--amber-soft)] p-4 no-print">
+        <i data-lucide="info" class="mt-0.5 h-4 w-4 shrink-0 text-amber"></i>
+        <p class="text-[12.5px] leading-relaxed text-soft"><b {...cms.field('text10', 'text', { class: "text-ink" })}>{cms.text('text10')}</b> <span {...cms.field('text11', 'text')}>{cms.text('text11')}</span></p>
+      </div>
+      <div id="track-root"></div>
+      <div class="mt-12 hidden no-print" id="history-wrap">
+        <p {...cms.field('text12', 'text', { class: "mono-note" })}>{cms.text('text12')}</p>
+        <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" id="history"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="site-footer"></div>
+<div id="site-bubbles"></div>
+
+<script is:inline src="/assets/js/config.js"></script>
+<script is:inline src="/assets/js/data.js"></script>
+<script is:inline src="/assets/js/quote.js"></script>
+<script is:inline src="/assets/js/store.js"></script>
+<script is:inline src="/assets/js/track.js"></script>
+
+
+
+</BaseLayout>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img" aria-label="Repair bench illustration">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0E3B3A"/>
+      <stop offset="1" stop-color="#0B1514"/>
+    </linearGradient>
+    <pattern id="p1" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0v28" fill="none" stroke="#C6F24E" stroke-opacity=".14" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="420" fill="url(#g1)"/>
+  <rect width="640" height="420" fill="url(#p1)"/>
+  <rect x="248" y="96" width="144" height="238" rx="24" fill="#0A1010" stroke="#C6F24E" stroke-opacity=".5"/>
+  <rect x="262" y="110" width="116" height="210" rx="16" fill="#101B1B"/>
+  <path d="M262 200h116" stroke="#C6F24E" stroke-opacity=".55" stroke-width="2"/>
+  <path d="M262 255h116" stroke="#C6F24E" stroke-opacity=".2" stroke-width="1"/>
+  <circle cx="320" cy="146" r="16" fill="none" stroke="#C6F24E" stroke-opacity=".5"/>
+  <path d="M288 330h64" stroke="#C6F24E" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,21 @@
+{
+  "link1": {
+    "text": "HOME",
+    "href": "/",
+    "target": null,
+    "rel": null,
+    "title": null
+  },
+  "text1": "TRACK TICKET",
+  "text2": "§ 08 — TICKET TRACKER",
+  "text3": "Where is my device,",
+  "text4": "right now?",
+  "text5": "Enter your ticket ID and the last four digits of the phone number used for the booking.",
+  "text6": "Ticket ID",
+  "text7": "Phone · last 4",
+  "text8": "Checked only against tickets saved in this browser.",
+  "text9": "Find ticket",
+  "text10": "Front-end demo tracker.",
+  "text11": "Stages are stored in this browser only and can be advanced with “Demo: update status” below. Real updates come from the shop on WhatsApp — this page is not connected to a live system.",
+  "text12": "TICKETS IN THIS BROWSER"
+}

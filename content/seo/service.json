@@ -1,0 +1,26 @@
+{
+  "title": "Repair details — Circuit Bench",
+  "description": "Indicative price range, bench time, warranty, what is included and compatible models for this repair at Circuit Bench, Dhaka.",
+  "canonical": null,
+  "robots": {
+    "index": true,
+    "follow": true
+  },
+  "image": "https://images.unsplash.com/photo-1746005718004-1f992c399428?w=1200&q=80&auto=format&fit=crop",
+  "imageAlt": null,
+  "og": {
+    "title": "Repair details — Circuit Bench",
+    "description": "Indicative range, bench time and warranty for this repair. Final price after diagnosis.",
+    "type": "website"
+  },
+  "twitter": {
+    "card": "summary_large_image",
+    "title": null,
+    "description": null
+  },
+  "schema": null,
+  "head": [
+    "<link rel=\"icon\" href=\"/assets/img/favicon.svg\">",
+    "<meta name=\"theme-color\" content=\"#F4F5F2\">"
+  ]
+}

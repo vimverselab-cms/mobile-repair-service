@@ -1,0 +1,88 @@
+---
+// Migrated from service.html. Texts, links and images live in content/data/service.json.
+import data from '../../content/data/service.json';
+import { createCms } from '../cms/attrs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const cms = createCms(data);
+---
+
+<BaseLayout
+  file="content/data/service.json"
+  theme={{
+    lang: "en",
+    htmlAttrs: {"dir":"ltr"},
+    bodyAttrs: {"data-page":"services","class":"bg-bg text-ink"},
+    styles: ["https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap","/assets/css/style.css","/theme-bridge.css"],
+  }}
+>
+  <Fragment slot="head">
+    <script is:inline>
+  (function () {
+    try {
+      var saved = localStorage.getItem('mr.theme.v1');
+      var dark = saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (dark) document.documentElement.classList.add('dark');
+    } catch (e) {}
+  })();
+</script>
+    <script is:inline src="https://cdn.tailwindcss.com"></script>
+    <script is:inline>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          bg: 'var(--bg)', tint: 'var(--bg-tint)', surface: 'var(--surface)', 'surface-2': 'var(--surface-2)',
+          ink: 'var(--text)', soft: 'var(--text-soft)', muted: 'var(--muted)', line: 'var(--border)',
+          primary: 'var(--primary)', 'primary-fg': 'var(--primary-fg)', accent: 'var(--accent)', amber: 'var(--amber)'
+        },
+        fontFamily: {
+          display: ['"Space Grotesk"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+        },
+        borderRadius: { xl2: '22px' }
+      }
+    }
+  };
+</script>
+    <script is:inline type="application/ld+json" id="ld-service">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Device repair",
+  "provider": { "@type": "LocalBusiness", "name": "Circuit Bench", "address": { "@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD" } },
+  "areaServed": "Dhaka"
+}
+</script>
+    <script is:inline src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  </Fragment>
+
+<div id="site-header"></div>
+
+<main id="main" class="pb-24 md:pb-0">
+
+  
+  <div id="svc-root">
+    <div class="mx-auto max-w-[1280px] px-5 py-24 sm:px-8">
+      <div class="h-4 w-48 animate-pulse rounded bg-surface-2"></div>
+      <div class="mt-6 h-12 w-2/3 animate-pulse rounded bg-surface-2"></div>
+      <div class="mt-10 h-72 animate-pulse rounded-[22px] bg-surface-2"></div>
+    </div>
+  </div>
+
+</main>
+
+<div id="site-footer"></div>
+<div id="site-bubbles"></div>
+
+<script is:inline src="/assets/js/config.js"></script>
+<script is:inline src="/assets/js/data.js"></script>
+<script is:inline src="/assets/js/quote.js"></script>
+<script is:inline src="/assets/js/store.js"></script>
+<script is:inline src="/assets/js/service.js"></script>
+
+
+
+</BaseLayout>

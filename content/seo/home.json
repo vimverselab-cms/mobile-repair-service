@@ -1,0 +1,119 @@
+{
+  "title": "Circuit Bench — Phone, Tablet & Laptop Repair in Dhaka",
+  "description": "Instant indicative repair quotes for phones, tablets and laptops in Dhaka. Free pickup, written diagnosis, WhatsApp approval before any work, 90-day parts warranty.",
+  "canonical": null,
+  "robots": {
+    "index": true,
+    "follow": true
+  },
+  "image": "https://images.unsplash.com/photo-1746005718004-1f992c399428?w=1200&q=80&auto=format&fit=crop",
+  "imageAlt": null,
+  "og": {
+    "title": "Circuit Bench — Diagnosed properly. Fixed once.",
+    "description": "Instant indicative repair quotes, free pickup in Dhaka, WhatsApp approval before any work and a 90-day parts warranty.",
+    "type": "website"
+  },
+  "twitter": {
+    "card": "summary_large_image",
+    "title": "Circuit Bench — Phone, Tablet & Laptop Repair in Dhaka",
+    "description": "Indicative repair quotes in seconds. Free pickup, honest diagnosis, WhatsApp approval."
+  },
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Circuit Bench",
+    "image": "https://images.unsplash.com/photo-1746005718004-1f992c399428?w=1200&q=80&auto=format&fit=crop",
+    "description": "Phone, tablet and laptop repair studio in Dhaka with indicative quotes, free pickup and a 90-day parts warranty.",
+    "priceRange": "৳৳",
+    "telephone": "+8801710000000",
+    "email": "bench@circuitbench.example",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Shop 12, Level 2, Computer City, Dhanmondi",
+      "addressLocality": "Dhaka",
+      "postalCode": "1209",
+      "addressCountry": "BD"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Saturday",
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday"
+        ],
+        "opens": "10:00",
+        "closes": "20:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Friday",
+        "opens": "15:00",
+        "closes": "20:00"
+      }
+    ],
+    "areaServed": [
+      "Dhanmondi",
+      "Mohammadpur",
+      "Mirpur",
+      "Uttara",
+      "Banani",
+      "Gulshan"
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Repair services",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Screen replacement"
+          },
+          "priceCurrency": "BDT",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 4500,
+            "maxPrice": 18500,
+            "priceCurrency": "BDT"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Battery replacement"
+          },
+          "priceCurrency": "BDT",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 1800,
+            "maxPrice": 6500,
+            "priceCurrency": "BDT"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Laptop screen replacement"
+          },
+          "priceCurrency": "BDT",
+          "priceSpecification": {
+            "@type": "PriceSpecification",
+            "minPrice": 7500,
+            "maxPrice": 24000,
+            "priceCurrency": "BDT"
+          }
+        }
+      ]
+    }
+  },
+  "head": [
+    "<link rel=\"icon\" href=\"/assets/img/favicon.svg\">",
+    "<meta name=\"theme-color\" content=\"#F4F5F2\">"
+  ]
+}

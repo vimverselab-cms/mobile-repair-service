@@ -1,0 +1,35 @@
+{
+  "title": "Track your repair ticket — Circuit Bench",
+  "description": "Follow your repair through eight stages, from received to delivered, see the bench note for each stage and your warranty end date. Print a job card.",
+  "canonical": null,
+  "robots": {
+    "index": false,
+    "follow": true
+  },
+  "image": "https://images.unsplash.com/photo-1651340550839-3b295d930048?w=1200&q=80&auto=format&fit=crop",
+  "imageAlt": null,
+  "og": {
+    "title": "Track your repair ticket — Circuit Bench",
+    "description": "Eight stages from received to delivered, with a printable job card.",
+    "type": "website"
+  },
+  "twitter": {
+    "card": "summary_large_image",
+    "title": null,
+    "description": null
+  },
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Repair ticket tracker",
+    "description": "Front-end demo tracker for repair tickets saved in this browser.",
+    "publisher": {
+      "@type": "LocalBusiness",
+      "name": "Circuit Bench"
+    }
+  },
+  "head": [
+    "<link rel=\"icon\" href=\"/assets/img/favicon.svg\">",
+    "<meta name=\"theme-color\" content=\"#F4F5F2\">"
+  ]
+}
